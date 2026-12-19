@@ -15,6 +15,7 @@ import {
   Calculator,
   ExternalLink,
   LogOut,
+  Building2,
 } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { logout } from "@/actions/admin";
@@ -35,6 +36,7 @@ const NAV = [
   { href: "/admin/portfolio", label: "포트폴리오(생산 제품)", Icon: Package },
   { href: "/admin/posts", label: "게시물", Icon: Newspaper },
   { href: "/admin/popups", label: "팝업 공지", Icon: MessageSquareWarning },
+  { href: "/admin/settings", label: "회사 정보", Icon: Building2 },
 ];
 
 export default async function AdminDashboardLayout({
@@ -43,9 +45,10 @@ export default async function AdminDashboardLayout({
   children: ReactNode;
 }) {
   const session = await getSession();
-  // 메일 분류는 대표 메일함이라 관리자에게만 보입니다
+  // 메일 분류(대표 메일함)·회사 정보는 관리자에게만 보입니다
+  const ADMIN_ONLY = ["/admin/mail", "/admin/settings"];
   const nav = NAV.filter(
-    ({ href }) => href !== "/admin/mail" || session?.role === "ADMIN",
+    ({ href }) => !ADMIN_ONLY.includes(href) || session?.role === "ADMIN",
   );
 
   return (
